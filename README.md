@@ -11,7 +11,7 @@ A Java Swing desktop application for timed quizzes, with a read-only Jakarta Ser
 | `src/main/java/com/quiz/QuizFrame.java` | Timer, navigation, single-choice, multiple-choice and numerical grading |
 | `src/main/java/com/quiz/DBConnection.java` | JDBC connection configuration shared by both interfaces |
 | `src/main/java/com/quiz/web/QuizCatalogServlet.java` | Browser catalogue at `GET /quizmaster/quizzes` |
-| `database/quiz_management.sql` | Fresh-install schema and sample Java Basics quiz |
+| `database/quiz_management.sql` | Fresh-install schema, demo accounts, six quizzes and 30 questions |
 | `database/migrations/review1_to_review2.sql` | One-time upgrade for the repository’s original Review 1 schema |
 | `src/test/java/com/quiz/ReviewDatabaseTest.java` | Integration test for fractional scores and foreign-key joins |
 
@@ -31,7 +31,13 @@ Use JDK 21 or 25, Maven 3.9+, MySQL 8.x and a graphical desktop. Maven compiles 
    SOURCE database/quiz_management.sql;
    ```
 
-   For an **existing installation made from the original four-table Review 1 script**, back up your database and run `SOURCE database/migrations/review1_to_review2.sql;` once instead. The migration keeps existing IDs and attempts. If your schema was customized manually, compare its columns before applying the migration.
+   For an **existing installation made from the original four-table Review 1 script**, back up your database and run `SOURCE database/migrations/review1_to_review2.sql;` once. The migration keeps existing IDs and attempts, but does not add the demo accounts, quizzes or questions. After the migration completes, run the seed script too:
+
+   ```sql
+   SOURCE database/quiz_management.sql;
+   ```
+
+   The seed script creates missing tables and adds demo data without overwriting existing users or duplicating the included quizzes/questions. Do not run the one-time migration again. If your schema was customized manually, compare its columns before applying the migration.
 
 3. Set the environment variables in the shell that launches the desktop app or Tomcat. Defaults are `jdbc:mysql://localhost:3306/quiz_management`, `root` and an empty password. The application account needs SELECT, INSERT, UPDATE and DELETE access on this classroom database. Use your own credentials.
 
