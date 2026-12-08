@@ -58,7 +58,21 @@ Use JDK 21 or 25, Maven 3.9+, MySQL 8.x and a graphical desktop. Maven compiles 
    mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java "-Dexec.mainClass=com.quiz.Main"
    ```
 
-   For the classroom demo, use Student Login with `student1` / `demo123`, or Admin Login with `admin` / `admin123`. New registrations use PBKDF2. The seeded accounts upgrade their legacy passwords after successful login.
+   The seed includes six quizzes with 30 questions, two admin accounts and seven student accounts. Numeric user IDs are assigned by MySQL and may differ between installations. Demo logins:
+
+   | Role | Username | Password |
+   | --- | --- | --- |
+   | Admin | `admin` | `admin123` |
+   | Admin | `quiz_admin` | `AdminQuiz2026` |
+   | Student | `student1` | `demo123` |
+   | Student | `student2` | `QuizDemo2026` |
+   | Student | `student3` | `JavaDemo2026` |
+   | Student | `student4` | `PythonDemo2026` |
+   | Student | `student5` | `WebDemo2026` |
+   | Student | `student6` | `DbmsDemo2026` |
+   | Student | `student7` | `NetworkDemo2026` |
+
+   The added demo accounts use salted PBKDF2 password hashes. The original `admin` and `student1` seed passwords are legacy demo values and are upgraded to PBKDF2 after their first successful login. Change all demo passwords before using outside a classroom demo. The seed can be sourced again safely: it won't overwrite existing users or duplicate the included quizzes/questions. New registrations also use PBKDF2.
 
 5. To demonstrate the servlet, copy `target/quizmaster.war` to the `webapps` directory of Tomcat 10.1. From the configured shell start Tomcat with `bin/catalina.bat run` (Windows) or `bin/catalina.sh run` (Linux/macOS) from its installation directory. Visit <http://localhost:8080/quizmaster/quizzes>.
 
